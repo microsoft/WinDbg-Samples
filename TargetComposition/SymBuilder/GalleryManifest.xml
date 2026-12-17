@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ExtensionPackage>
+  <Name>SymbolBuilder</Name>
+  <Version>1.0.0.0</Version>
+  <Description>Creates and manages synthetic in-memory symbols through the debugger data model.</Description>
+  <Components>
+    <BinaryComponent Name="SymbolBuilderComposition" Type="Engine">
+      <ObjectExtensionList>
+        <NamedExtension Name="Debugger.Models.Utility" Namespace="Debugger.Models.Utility.SymbolBuilder" Property="SymbolBuilder" />
+        <NamedExtension Name="Debugger.Models.Module" />
+      </ObjectExtensionList>
+      <McpSkills>
+        <McpSkill Name="windbg-symbol-builder" File="windbg-symbol-builder.md">
+          <Description>
+            <![CDATA[Use the WinDbg SymBuilder extension to debug binaries without private symbols or assist reverse engineering. Turn evidence from disassembly, registers, and memory into synthetic types, fields, globals, function names, parameters, and local-variable live ranges through Debugger.Utility.SymbolBuilder.]]>
+          </Description>
+        </McpSkill>
+      </McpSkills>
+      <Files>
+        <File Architecture="Any" Module="SymbolBuilderComposition.dll" FilePathKind="RepositoryRelative" />
+      </Files>
+    </BinaryComponent>
+  </Components>
+</ExtensionPackage>

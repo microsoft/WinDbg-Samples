@@ -43,6 +43,19 @@ types and symbol information via data model properties and methods.
 
 * Load the extension in the debugger (e.g.: ".load SymbolBuilderComposition.dll")
 
+* Alternatively, enable on-demand loading (and integration with the MCP server) in WinDbg by 
+  copying GalleryManifest.xml, windbg-symbol-builder.md, and the built SymbolBuilderComposition.dll 
+  into %LOCALAPPDATA%\DBG\UserExtensions\SymbolBuilder. Use the DLL matching the debugger's 
+  architecture and keep all files in the same directory. Restart WinDbg after installing the package.
+
+  The manifest declares Debugger.Utility.SymbolBuilder and the extension of Debugger.Models.Module
+  which supplies SymbolBuilderSymbols. Accessing these extension points loads the DLL without an
+  explicit .load command. For example:
+
+      dx Debugger.Utility.SymbolBuilder
+
+  Loading the extension does not create synthetic symbols; call CreateSymbols explicitly when needed.
+
 //*************************************************
 // SOURCES TOUR
 //*************************************************
